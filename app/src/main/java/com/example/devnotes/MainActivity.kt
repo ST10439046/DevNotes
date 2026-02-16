@@ -11,7 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.devnotes.ui.theme.DevNotesTheme
 
 class MainActivity : ComponentActivity() {
@@ -38,10 +41,17 @@ fun DeveloperToolkitApp() {
             startDestination = "device",
             modifier = Modifier.padding(padding)
         ) {
-            Composable("device") { DeviceInfoScreen() }
-            Composable("notes") { NotesScreen() }
-            Composable("links") { LinksScreen() }
+            composable("device") { DeviceInfoScreen() }
+            composable("notes") { NotesScreen() }
+            composable("links") { LinksScreen() }
         }
     }
 }
+
+@Composable
+fun BottomNavigationBar(x0: NavHostController) {
+    TODO("Not yet implemented")
+}
+
+
 
